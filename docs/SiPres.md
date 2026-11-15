@@ -1,3 +1,4 @@
+di file ini tidak penting jangan diterapkan
 SiPres — Sistem Informasi Presensi Siswa Berbasis Web Terintegrasi QR Code.
 ada 3 role yaitu guru, siswa, admin
 guru mapel itu yang absen perkelas

@@ -1,0 +1,32 @@
+name: sipres_gate_kiosk
+description: Flutter Kiosk scanner for SiPres
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  mobile_scanner: ^5.2.3
+  dio: ^5.7.0
+  device_info_plus: ^10.1.2
+  shared_preferences: ^2.5.3
+  wakelock_plus: 1.2.8
+  audioplayers: 6.0.0
+  fluttertoast: ^8.2.14
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+dependency_overrides:
+  audioplayers_android: 5.1.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/audio/beep_success.mp3
+    - assets/audio/buzzer_error.mp3

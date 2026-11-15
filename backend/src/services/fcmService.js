@@ -26,7 +26,11 @@ async function sendAttendanceNotification({ fcmToken, studentName, type, scanTim
   if (!initialized || !fcmToken) return;
 
   const label = type === 'check_in' ? 'tiba di sekolah' : 'pulang dari sekolah';
-  const time = new Date(scanTime).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  const time = new Date(scanTime).toLocaleTimeString('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Asia/Jakarta',
+  });
 
   const message = {
     token: fcmToken,

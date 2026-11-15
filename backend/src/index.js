@@ -1,4 +1,6 @@
 require('dotenv').config();
+process.env.TZ = process.env.TZ || 'Asia/Jakarta';
+
 const express = require('express');
 const cors = require('cors');
 
@@ -8,7 +10,20 @@ const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
-app.use(cors());
+const ALLOWED_ORIGINS = (process.env.CORS_ORIGINS || '')
+  .split(',')
+  .map(o => o.trim())
+  .filter(Boolean);
+
+app.use(cors({
+  origin: ALLOWED_ORIGINS.length > 0
+    ? (origin, cb) => {
+        // Izinkan request tanpa origin (mobile app / tablet LAN) dan origin yang terdaftar
+        if (!origin || ALLOWED_ORIGINS.includes(origin)) return cb(null, true);
+        cb(new Error(`Origin tidak diizinkan: ${origin}`));
+      }
+    : true, // Fallback ke allow-all jika CORS_ORIGINS belum di-set (dev)
+}));
 app.use(express.json());
 
 // Health-check

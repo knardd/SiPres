@@ -1,6 +1,7 @@
 const { Op } = require('sequelize');
 const { Student, AttendanceLog } = require('../models');
 const { sendAttendanceNotification } = require('../services/fcmService');
+const { formatDateWIB } = require('../utils/date');
 
 const COOLDOWN_SECONDS = 60;
 
@@ -25,9 +26,9 @@ const scan = async (req, res, next) => {
 
     const now = new Date();
 
-    // 2. Ambil semua log hari ini untuk siswa ini
-    const startOfDay = new Date(now);
-    startOfDay.setHours(0, 0, 0, 0);
+    // 2. Ambil semua log hari ini (WIB) untuk siswa ini
+    const todayWib = formatDateWIB(now);
+    const startOfDay = new Date(`${todayWib}T00:00:00+07:00`);
 
     const todayLogs = await AttendanceLog.findAll({
       where: {

@@ -1,7 +1,11 @@
 // Global error handler — pasang paling akhir setelah semua routes
 const errorHandler = (err, req, res, next) => {
   const status = err.status || 500;
-  const message = err.message || 'Internal Server Error';
+
+  // Di production, sembunyikan detail error internal agar tidak bocor info sensitif
+  const message = status === 500 && process.env.NODE_ENV === 'production'
+    ? 'Internal Server Error'
+    : err.message || 'Internal Server Error';
 
   if (process.env.NODE_ENV !== 'production') {
     console.error(`[${req.method}] ${req.path} →`, err);
